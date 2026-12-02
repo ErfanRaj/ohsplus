@@ -29,6 +29,13 @@
       "when": 1794274163870,
       "tag": "0003_hazard_scenarios",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796207973537,
+      "tag": "0004_seed_warehouse_hazard_scenario",
+      "breakpoints": true
     }
   ]
 }

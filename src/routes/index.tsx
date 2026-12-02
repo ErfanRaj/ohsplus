@@ -178,7 +178,7 @@ function HomePage() {
         {/* Categories */}
         <IsoBanner />
         <VentBanner />
-        <section className="container-page grid gap-6 pt-8 md:grid-cols-2" aria-label="Hazard+ و Ergo+">
+        <section className="container-page grid grid-cols-2 gap-3 pt-8 sm:gap-6" aria-label="Hazard+ و Ergo+">
           <HazardBanner />
           <ErgoBanner />
         </section>

@@ -83,9 +83,9 @@ function ErgoPage() {
             <Range label="مسافت جابه‌جایی عمودی (D)" unit="cm" tip="اختلاف ارتفاع مبدأ و مقصد؛ حداقل ۲۵ سانتی‌متر در نظر گرفته می‌شود." value={input.D} min={25} max={175} onChange={set("D")} />
             <Range label="زاویه عدم تقارن / پیچش (A)" unit="°" tip="زاویه چرخش بار نسبت به صفحه میانی بدن؛ بیش از ۱۳۵ درجه یعنی صفر." value={input.A} min={0} max={140} step={5} onChange={set("A")} />
             <div className="grid gap-3 sm:grid-cols-3">
-              <Pick label="تکرار (F)" tip="دفعه در دقیقه" value={String(input.F)} onChange={(v) => set("F")(Number(v))} options={[...FREQUENCY_OPTIONS.map((f) => [String(f), String(f)] as [string, string]), ["16", ">15"]]} />
-              <Pick label="مدت کار" tip="در هر شیفت" value={input.duration} onChange={(v) => set("duration")(v as Duration)} options={[["short", "≤ ۱ ساعت"], ["moderate", "۱ تا ۲ ساعت"], ["long", "۲ تا ۸ ساعت"]]} />
-              <Pick label="کیفیت گرفتن (C)" tip="دستگیره و شکل بار" value={input.coupling} onChange={(v) => set("coupling")(v as Coupling)} options={[["good", "خوب"], ["fair", "متوسط"], ["poor", "ضعیف"]]} />
+              <Pick label="تکرار (F)" tip="دفعه در دقیقه" value={String(input.F)} onChange={(v) => set("F")(Number(v))} numeric options={[...FREQUENCY_OPTIONS.map((f) => [String(f), String(f)] as [string, string]), ["16", "> 15"]]} />
+              <Pick label="مدت کار" tip="در هر شیفت کاری" value={input.duration} onChange={(v) => set("duration")(v as Duration)} options={[["short", "کوتاه (کمتر از ۱ ساعت)"], ["moderate", "متوسط (۱ الی ۲ ساعت)"], ["long", "طولانی (۲ الی ۸ ساعت)"]]} />
+              <Pick label="کیفیت گرفتن (C)" tip="وضعیت دستگیره و شکل بار" value={input.coupling} onChange={(v) => set("coupling")(v as Coupling)} options={[["good", "خوب (دستگیره استاندارد)"], ["fair", "متوسط (دستگیره محدود)"], ["poor", "ضعیف (بدون دستگیره)"]]} />
             </div>
             <Button variant="outline" className="border-eg-cyan/40 bg-transparent text-eg-ink" onClick={() => setInput(DEFAULT)}><RotateCcw className="size-4" /> بازنشانی</Button>
           </div>
@@ -122,13 +122,13 @@ function Stat({ label, value, color }: { label: string; value: string; color?: s
   return <div className="rounded-xl border border-eg-cyan/20 bg-eg-panel p-4"><div className="text-xs text-eg-ink/60">{label}</div><div className="eg-num mt-1 text-2xl font-black" style={color ? { color } : undefined}>{value}</div></div>;
 }
 
-function Pick({ label, tip, value, onChange, options }: { label: string; tip: string; value: string; onChange: (v: string) => void; options: [string, string][] }) {
+function Pick({ label, tip, value, onChange, options, numeric }: { label: string; tip: string; value: string; onChange: (v: string) => void; options: [string, string][]; numeric?: boolean }) {
   return (
     <div className="rounded-xl border border-eg-cyan/20 bg-eg-panel/70 p-3">
       <div className="text-sm font-bold">{label}</div>
-      <Select value={value} onValueChange={onChange}>
-        <SelectTrigger className="mt-2 eg-num" aria-label={label}><SelectValue /></SelectTrigger>
-        <SelectContent>{options.map(([v, l]) => <SelectItem key={v} value={v}>{l}</SelectItem>)}</SelectContent>
+      <Select dir={numeric ? "ltr" : "rtl"} value={value} onValueChange={onChange}>
+        <SelectTrigger className={`mt-2 ${numeric ? "eg-num" : "text-right"}`} aria-label={label}><SelectValue /></SelectTrigger>
+        <SelectContent>{options.map(([v, l]) => <SelectItem key={v} value={v} className={numeric ? "eg-num" : ""}>{l}</SelectItem>)}</SelectContent>
       </Select>
       <p className="mt-1 text-xs text-eg-ink/60">{tip}</p>
     </div>

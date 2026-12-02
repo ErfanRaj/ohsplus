@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Lightbulb, RotateCcw, X } from "lucide-react";
+import { HelpCircle, Lightbulb, RotateCcw, X } from "lucide-react";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -9,7 +9,6 @@ import { Button } from "@/components/ui/button";
 import { CATEGORY_LABEL, RISK_LABEL, type Hazard } from "@/lib/hazards";
 import { scenariosQuery, type Scenario } from "@/lib/hazard-queries";
 import { resolveImageUrl } from "@/lib/uploads";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 export const Route = createFileRoute("/hazard-plus")({
   loader: ({ context }) => context.queryClient.ensureQueryData(scenariosQuery()),
@@ -33,14 +32,71 @@ const riskClass: Record<Hazard["risk"], string> = {
 function HazardPage() {
   const { data: scenarios } = useSuspenseQuery(scenariosQuery());
   const [scenarioId, setScenarioId] = useState<string | null>(null);
+  const [showGuide, setShowGuide] = useState(false);
   const scenario = scenarios.find(s => s.id === scenarioId) ?? scenarios[0];
+
+  useEffect(() => {
+    if (localStorage.getItem("hazard_plus_guide_seen") !== "1") {
+      setShowGuide(true);
+    }
+  }, []);
+
+  const closeGuide = () => {
+    localStorage.setItem("hazard_plus_guide_seen", "1");
+    setShowGuide(false);
+  };
+
   return <div className="min-h-screen bg-hz-steel text-iso-concrete"><SiteHeader /><main>
-    {scenarios.length > 1 && <div className="container-page pt-6"><Select value={scenario?.id} onValueChange={setScenarioId}><SelectTrigger className="max-w-md" aria-label="انتخاب سناریو"><SelectValue /></SelectTrigger><SelectContent>{scenarios.map(s => <SelectItem key={s.id} value={s.id}>{s.title}</SelectItem>)}</SelectContent></Select></div>}
-    {scenario ? <HazardGame key={scenario.id} scenario={scenario} /> : <section className="container-page py-16"><h1 className="text-4xl font-bold" dir="ltr">HAZARD+</h1><p className="mt-5">هنوز سناریوی فعالی وجود ندارد.</p></section>}
+    {scenarios.length > 1 && (
+      <div className="border-b border-iso-concrete/10 bg-hz-steel/95">
+        <div className="container-page flex flex-wrap items-center gap-2 py-4">
+          <span className="text-xs font-bold text-iso-concrete/60">انتخاب محیط صنعتی:</span>
+          {scenarios.map((s) => {
+            const selected = s.id === scenario?.id;
+            return (
+              <button
+                key={s.id}
+                type="button"
+                onClick={() => setScenarioId(s.id)}
+                className={`rounded-full px-4 py-1.5 text-sm font-bold transition ${
+                  selected
+                    ? "bg-hz-amber text-hz-steel shadow"
+                    : "border border-iso-concrete/20 bg-iso-concrete/5 text-iso-concrete/80 hover:border-hz-amber/60"
+                }`}
+              >
+                {s.title}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    )}
+    {scenario ? <HazardGame key={scenario.id} scenario={scenario} onOpenGuide={() => setShowGuide(true)} /> : <section className="container-page py-16"><h1 className="text-4xl font-bold" dir="ltr">HAZARD+</h1><p className="mt-5">هنوز سناریوی فعالی وجود ندارد.</p></section>}
+    {showGuide && (
+      <div className="fixed inset-0 z-50 flex items-center justify-center bg-hz-steel/80 p-4 backdrop-blur-sm" onClick={closeGuide}>
+        <div className="w-full max-w-lg overflow-hidden rounded-2xl border border-hz-amber/50 bg-hz-steel shadow-2xl" onClick={(e) => e.stopPropagation()} role="dialog" aria-label="راهنمای شروع Hazard+">
+          <div className="hz-stripes h-2" />
+          <div className="p-6">
+            <div className="flex items-start justify-between gap-4">
+              <h2 className="text-xl font-black text-hz-amber">راهنمای شکار خطر در Hazard+</h2>
+              <Button variant="ghost" size="icon" type="button" onClick={closeGuide} aria-label="بستن راهنما"><X className="size-5" /></Button>
+            </div>
+            <p className="mt-2 text-sm text-iso-concrete/80">در این شبیه‌ساز باید خطرات ایمنی و بهداشت شغلی پنهان در محیط واقعی کار را پیدا کنید:</p>
+            <ol className="mt-4 space-y-2.5 text-sm leading-7 text-iso-concrete/90">
+              <li className="rounded-lg border border-iso-concrete/10 bg-iso-concrete/5 p-3"><b className="text-hz-amber">۱. انتخاب محیط:</b> از نوار بالا، سناریوی دلخواه خود (کارگاه یا انبار) را انتخاب کنید.</li>
+              <li className="rounded-lg border border-iso-concrete/10 bg-iso-concrete/5 p-3"><b className="text-hz-amber">۲. کلیک روی خطر:</b> تصویر را با دقت بررسی کنید و روی هر شرایط یا عمل ناایمن کلیک نمایید.</li>
+              <li className="rounded-lg border border-iso-concrete/10 bg-iso-concrete/5 p-3"><b className="text-hz-amber">۳. یادگیری کنترل‌ها:</b> پس از کشف هر خطر، پیامد، سلسله‌مراتب کنترل و استانداردهای مرتبط نمایش داده می‌شود.</li>
+              <li className="rounded-lg border border-iso-concrete/10 bg-iso-concrete/5 p-3"><b className="text-hz-amber">۴. استفاده از سرنخ:</b> اگر خطری را پیدا نکردید، دکمه «راهنما» محدوده آن را برایتان مشخص می‌کند.</li>
+            </ol>
+            <Button className="mt-5 w-full bg-hz-amber font-bold text-hz-steel hover:bg-hz-amber/90" onClick={closeGuide}>متوجه شدم، شروع کنیم!</Button>
+          </div>
+        </div>
+      </div>
+    )}
   </main><SiteFooter /></div>;
 }
 
-function HazardGame({ scenario }: { scenario: Scenario }) {
+function HazardGame({ scenario, onOpenGuide }: { scenario: Scenario; onOpenGuide: () => void }) {
   const hazards = scenario.hazards;
   const [found, setFound] = useState<string[]>([]);
   const [active, setActive] = useState<Hazard | null>(null);
@@ -94,6 +150,7 @@ function HazardGame({ scenario }: { scenario: Scenario }) {
               <div className="mt-3 flex gap-2">
                 <Button size="sm" variant="secondary" onClick={showHint} disabled={done}><Lightbulb className="size-4" /> راهنما</Button>
                 <Button size="sm" variant="ghost" onClick={() => { setFound([]); setActive(null); setHint(null); }}><RotateCcw className="size-4" /> شروع دوباره</Button>
+                <Button size="sm" variant="ghost" onClick={onOpenGuide}><HelpCircle className="size-4" /> آموزش</Button>
               </div>
             </div>
           </div>
