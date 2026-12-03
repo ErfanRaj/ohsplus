@@ -49,7 +49,7 @@ function AdminHazards() {
     if (!parsed.success) { toast.error("عنوان، تصویر، پیامد و حداقل یک روش کنترل برای هر خطر الزامی است؛ محدوده نقاط را بررسی کنید."); return; }
     setBusy(true);
     try {
-      const payload = { ...parsed.data, hazards: parsed.data.hazards as unknown as Json };
+      const payload = { ...parsed.data, hazards: parsed.data.hazards as unknown as NonNullable<Json> };
       const result = draft.id ? await supabase.from("hazard_scenarios").update(payload).eq("id", draft.id).select("id").single() : await supabase.from("hazard_scenarios").insert(payload).select("id").single();
       if (result.error) throw result.error;
       await qc.invalidateQueries({ queryKey: ["hazard-scenarios"] });

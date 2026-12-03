@@ -73,33 +73,16 @@ export function PromoBanner() {
                       {banner.subtitle}
                     </p>
                   )}
-                  {banner.cta_text && (
-                    <span className="mt-1 inline-flex w-fit items-center gap-1.5 rounded-full bg-background/15 px-3.5 py-1.5 text-xs font-bold backdrop-blur-sm transition-colors group-hover:bg-primary group-hover:text-primary-foreground sm:text-sm">
-                      {banner.cta_text}
-                      <ArrowUpLeft className="size-4 transition-transform group-hover:-translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </span>
-                  )}
+                  <span className="mt-1 inline-flex w-fit items-center gap-2 rounded-xl bg-ink-foreground px-4 py-2 text-xs font-bold text-ink transition-all group-hover:gap-3 group-hover:bg-primary group-hover:text-primary-foreground sm:text-sm">
+                    {banner.cta_label || "مشاهده"}
+                    <ArrowUpLeft className="size-4 transition-transform group-hover:-translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </span>
                 </div>
               </div>
             </a>
           );
         })}
       </div>
-    </section>
-  );
-}
-            {banner.subtitle && (
-              <p className="line-clamp-2 text-right text-xs text-ink-foreground/80 sm:line-clamp-3 sm:text-sm md:text-base">
-                {banner.subtitle}
-              </p>
-            )}
-            <span className="mt-1 inline-flex w-fit items-center gap-2 rounded-xl bg-ink-foreground px-4 py-2 text-sm font-bold text-ink transition-all group-hover:gap-3 group-hover:bg-primary group-hover:text-primary-foreground">
-              {banner.cta_label || "مشاهده"}
-              <ArrowUpLeft className="size-4 transition-transform group-hover:-translate-x-0.5 group-hover:-translate-y-0.5" />
-            </span>
-          </div>
-        </div>
-      </a>
     </section>
   );
 }
