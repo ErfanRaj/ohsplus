@@ -12,6 +12,7 @@ export type NavGroup = {
 
 /** Single source of truth for header, mega menu, mobile nav and search. */
 export const NAVIGATION: NavGroup[] = [
+  { label: "صفحه اصلی", href: "/" },
   {
     label: "فروشگاه",
     href: "/products",

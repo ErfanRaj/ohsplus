@@ -23,7 +23,7 @@ export function ErgoBanner() {
       </svg>
       <div className="relative">
         <div dir="ltr" className="eg-glow text-right text-xl font-black tracking-wider sm:text-4xl" style={{ fontFamily: "Orbitron, sans-serif" }}>ERGO<span className="text-eg-pink">+</span></div>
-        <p className="mt-1.5 text-xs font-black leading-snug sm:mt-3 sm:text-xl md:text-2xl">قبل از برداشتن بار، ریسک آسیب را مهار کن!</p>
+        <p className="mt-1.5 text-xs font-black leading-snug sm:mt-3 sm:text-xl md:text-2xl">ارزیابی هوشمند ارگونومی حمل بار</p>
         <p className="mt-1 hidden max-w-[60%] text-sm text-eg-ink/75 sm:block">محاسبه‌گر تعاملی ریسک بلند کردن بار بر اساس معادله NIOSH</p>
       </div>
       <span className="relative mt-2 inline-flex items-center gap-1.5 self-start rounded-full bg-eg-cyan px-3 py-1.5 text-[11px] font-bold text-eg-bg sm:mt-0 sm:gap-2 sm:px-5 sm:py-2.5 sm:text-sm">

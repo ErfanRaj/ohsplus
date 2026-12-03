@@ -600,3 +600,27 @@ main p.text-center {
 @keyframes eg-sway { 0%,100% { transform: rotate(-3deg) } 50% { transform: rotate(3deg) } }
 .eg-sway { animation: eg-sway 3s ease-in-out infinite; transform-origin: 50% 90%; }
 @media (prefers-reduced-motion: reduce) { .eg-pulse, .eg-sway { animation: none; } }
+
+/* Horizontal carousels: hide the scrollbar but keep swiping/scrolling */
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Homepage CTA panel: engineering mesh + corner glows */
+.cta-mesh {
+  background-image:
+    linear-gradient(color-mix(in oklab, var(--primary) 12%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--primary) 12%, transparent) 1px, transparent 1px),
+    linear-gradient(color-mix(in oklab, var(--accent) 10%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--accent) 10%, transparent) 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+}
+.cta-mesh::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(520px 340px at 85% 8%, color-mix(in oklab, var(--primary) 22%, transparent), transparent 70%),
+    radial-gradient(460px 320px at 12% 96%, color-mix(in oklab, var(--accent) 26%, transparent), transparent 72%);
+}
