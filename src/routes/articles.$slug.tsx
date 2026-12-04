@@ -13,10 +13,11 @@ import { articleQuery, formatDateFa, toFa } from "@/lib/catalog";
 import { resolveImageUrl } from "@/lib/uploads";
 
 export const Route = createFileRoute("/articles/$slug")({
+  staticData: { sitemap: true },
   loader: async ({ context, params }) => {
     const article = await context.queryClient.ensureQueryData(articleQuery(params.slug));
     if (!article) throw notFound();
-    return { title: article.title, description: article.excerpt ?? "" };
+    return { title: article.title, description: article.excerpt ?? "", slug: params.slug };
   },
   head: ({ loaderData }) => {
     if (!loaderData) {
@@ -25,6 +26,7 @@ export const Route = createFileRoute("/articles/$slug")({
       };
     }
     const description = loaderData.description.slice(0, 155);
+    const url = `https://ohsplus.lovable.app/articles/${loaderData.slug}`;
     return {
       meta: [
         { title: `${loaderData.title} | OHS Plus` },
@@ -32,7 +34,22 @@ export const Route = createFileRoute("/articles/$slug")({
         { property: "og:title", content: `${loaderData.title} | OHS Plus` },
         { property: "og:description", content: description },
         { property: "og:type", content: "article" },
+        { property: "og:url", content: url },
         { name: "twitter:card", content: "summary_large_image" },
+      ],
+      links: [{ rel: "canonical", href: url }],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Article",
+            headline: loaderData.title,
+            description,
+            inLanguage: "fa-IR",
+            url,
+          }),
+        },
       ],
     };
   },

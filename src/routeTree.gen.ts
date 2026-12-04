@@ -21,6 +21,7 @@ import { Route as FaqRouteImport } from './routes/faq'
 import { Route as HazardPlusRouteImport } from './routes/hazard-plus'
 import { Route as IsoPlusRouteImport } from './routes/iso-plus'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as VentilationPlusRouteImport } from './routes/ventilation-plus'
 import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authenticated/admin/route'
@@ -102,6 +103,11 @@ const IsoPlusRoute = IsoPlusRouteImport.update({
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TermsRoute = TermsRouteImport.update({
@@ -241,6 +247,7 @@ export interface FileRoutesByFullPath {
   '/hazard-plus': typeof HazardPlusRoute
   '/iso-plus': typeof IsoPlusRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/ventilation-plus': typeof VentilationPlusRoute
   '/admin': typeof AuthenticatedAdminRouteRouteWithChildren
@@ -277,6 +284,7 @@ export interface FileRoutesByTo {
   '/hazard-plus': typeof HazardPlusRoute
   '/iso-plus': typeof IsoPlusRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/ventilation-plus': typeof VentilationPlusRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
@@ -314,6 +322,7 @@ export interface FileRoutesById {
   '/hazard-plus': typeof HazardPlusRoute
   '/iso-plus': typeof IsoPlusRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/ventilation-plus': typeof VentilationPlusRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteRouteWithChildren
@@ -352,6 +361,7 @@ export interface FileRouteTypes {
     | '/hazard-plus'
     | '/iso-plus'
     | '/reset-password'
+    | '/sitemap.xml'
     | '/terms'
     | '/ventilation-plus'
     | '/admin'
@@ -388,6 +398,7 @@ export interface FileRouteTypes {
     | '/hazard-plus'
     | '/iso-plus'
     | '/reset-password'
+    | '/sitemap.xml'
     | '/terms'
     | '/ventilation-plus'
     | '/dashboard'
@@ -424,6 +435,7 @@ export interface FileRouteTypes {
     | '/hazard-plus'
     | '/iso-plus'
     | '/reset-password'
+    | '/sitemap.xml'
     | '/terms'
     | '/ventilation-plus'
     | '/_authenticated/admin'
@@ -462,6 +474,7 @@ export interface RootRouteChildren {
   HazardPlusRoute: typeof HazardPlusRoute
   IsoPlusRoute: typeof IsoPlusRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
   VentilationPlusRoute: typeof VentilationPlusRoute
   ArticlesSlugRoute: typeof ArticlesSlugRoute
@@ -556,6 +569,13 @@ declare module '@tanstack/react-router' {
       path: '/reset-password'
       fullPath: '/reset-password'
       preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/terms': {
@@ -786,6 +806,7 @@ const rootRouteChildren: RootRouteChildren = {
   HazardPlusRoute: HazardPlusRoute,
   IsoPlusRoute: IsoPlusRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
   VentilationPlusRoute: VentilationPlusRoute,
   ArticlesSlugRoute: ArticlesSlugRoute,

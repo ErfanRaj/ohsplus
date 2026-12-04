@@ -12,6 +12,7 @@ import { buildReportSvg, downloadBlob, svgToPng } from "@/lib/ergo-export";
 import { calcLift, FREQUENCY_OPTIONS, type Coupling, type Duration, type LiftInput } from "@/lib/niosh";
 
 export const Route = createFileRoute("/ergo-plus")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Ergo+ | محاسبه‌گر معادله بلند کردن بار NIOSH — OHS Plus" },
@@ -19,7 +20,24 @@ export const Route = createFileRoute("/ergo-plus")({
       { property: "og:title", content: "Ergo+ | ریسک ارگونومی حمل بار" },
       { property: "og:description", content: "آدمک تعاملی، محاسبه RWL و LI و دانلود گزارش تصویری." },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://ohsplus.lovable.app/ergo-plus" },
       { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [{ rel: "canonical", href: "https://ohsplus.lovable.app/ergo-plus" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          name: "Ergo+ — محاسبه‌گر ارگونومی حمل بار NIOSH",
+          applicationCategory: "EngineeringApplication",
+          operatingSystem: "Web",
+          inLanguage: "fa-IR",
+          url: "https://ohsplus.lovable.app/ergo-plus",
+          offers: { "@type": "Offer", price: "0", priceCurrency: "IRR" },
+        }),
+      },
     ],
   }),
   component: ErgoPage,

@@ -11,6 +11,7 @@ import { scenariosQuery, type Scenario } from "@/lib/hazard-queries";
 import { resolveImageUrl } from "@/lib/uploads";
 
 export const Route = createFileRoute("/hazard-plus")({
+  staticData: { sitemap: true },
   loader: ({ context }) => context.queryClient.ensureQueryData(scenariosQuery()),
   head: () => ({
     meta: [
@@ -19,7 +20,24 @@ export const Route = createFileRoute("/hazard-plus")({
       { property: "og:title", content: "Hazard+ | خطرات کارگاه را پیدا کن" },
       { property: "og:description", content: "روی خطرات کلیک کن و سلسله‌مراتب کنترل و استانداردهای مرتبط را ببین." },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://ohsplus.lovable.app/hazard-plus" },
       { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [{ rel: "canonical", href: "https://ohsplus.lovable.app/hazard-plus" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          name: "Hazard+ — شبیه‌ساز تعاملی شناسایی خطرات محیط کار",
+          applicationCategory: "EducationalApplication",
+          operatingSystem: "Web",
+          inLanguage: "fa-IR",
+          url: "https://ohsplus.lovable.app/hazard-plus",
+          offers: { "@type": "Offer", price: "0", priceCurrency: "IRR" },
+        }),
+      },
     ],
   }),
   component: HazardPage,

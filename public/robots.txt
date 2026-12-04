@@ -12,3 +12,11 @@ Allow: /
 
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /checkout
+Disallow: /cart
+Disallow: /auth
+Disallow: /reset-password
+
+Sitemap: https://ohsplus.lovable.app/sitemap.xml

@@ -24,12 +24,15 @@ import { resolveImageUrl } from "@/lib/uploads";
 
 
 export const Route = createFileRoute("/products/$slug")({
+  staticData: { sitemap: true },
   loader: async ({ context, params }) => {
     const data = await context.queryClient.ensureQueryData(productQuery(params.slug));
     if (!data) throw notFound();
     return {
       title: data.product.title,
       description: data.product.subtitle ?? data.product.description ?? "",
+      slug: params.slug,
+      price: data.product.price_toman,
     };
   },
   head: ({ loaderData }) => {
@@ -39,6 +42,7 @@ export const Route = createFileRoute("/products/$slug")({
       };
     }
     const description = loaderData.description.slice(0, 155);
+    const url = `https://ohsplus.lovable.app/products/${loaderData.slug}`;
     return {
       meta: [
         { title: `${loaderData.title} | OHS Plus` },
@@ -46,7 +50,27 @@ export const Route = createFileRoute("/products/$slug")({
         { property: "og:title", content: `${loaderData.title} | OHS Plus` },
         { property: "og:description", content: description },
         { property: "og:type", content: "product" },
+        { property: "og:url", content: url },
         { name: "twitter:card", content: "summary_large_image" },
+      ],
+      links: [{ rel: "canonical", href: url }],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Product",
+            name: loaderData.title,
+            description,
+            url,
+            offers: {
+              "@type": "Offer",
+              price: String(loaderData.price),
+              priceCurrency: "IRR",
+              availability: "https://schema.org/InStock",
+            },
+          }),
+        },
       ],
     };
   },

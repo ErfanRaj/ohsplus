@@ -43,6 +43,13 @@
       "when": 1796388499952,
       "tag": "0005_restrict_public_article_poll_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796389759316,
+      "tag": "0006_seed_construction_and_chemical_hazard_scenarios",
+      "breakpoints": true
     }
   ]
 }

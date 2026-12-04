@@ -5,6 +5,7 @@ import { isStaffQuery } from "@/lib/admin";
 
 import {
   ChevronDown,
+  Compass,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -48,6 +49,9 @@ import logoAsset from "@/assets/ohs-plus-logo.png.asset.json";
 const SearchDialog = lazy(() =>
   import("@/components/layout/search-dialog").then((m) => ({ default: m.SearchDialog })),
 );
+const SiteTourDialog = lazy(() =>
+  import("@/components/layout/site-tour").then((m) => ({ default: m.SiteTourDialog })),
+);
 
 import { useAuth } from "@/hooks/use-auth";
 import { supabase } from "@/integrations/supabase/client";
@@ -58,6 +62,7 @@ import { NAVIGATION } from "@/lib/navigation";
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [tourOpen, setTourOpen] = useState(false);
   const { user, loading } = useAuth();
   const { count: cartCount } = useCart();
   const { data: isStaff } = useQuery({
@@ -220,6 +225,17 @@ export function SiteHeader() {
             </Link>
           </Button>
 
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            onClick={() => setTourOpen(true)}
+            className="gap-1.5 font-semibold text-muted-foreground hover:text-foreground"
+            aria-label="راهنمای سایت"
+          >
+            <Compass className="size-4 text-primary" aria-hidden="true" />
+            <span className="hidden md:inline">راهنمای سایت</span>
+          </Button>
 
           {loading ? (
             <div className="h-9 w-24 animate-pulse rounded-md bg-muted" aria-hidden="true" />
@@ -272,6 +288,11 @@ export function SiteHeader() {
       {searchOpen ? (
         <Suspense fallback={null}>
           <SearchDialog open={searchOpen} onOpenChange={setSearchOpen} />
+        </Suspense>
+      ) : null}
+      {tourOpen ? (
+        <Suspense fallback={null}>
+          <SiteTourDialog open={tourOpen} onOpenChange={setTourOpen} />
         </Suspense>
       ) : null}
     </header>

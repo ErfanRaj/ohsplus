@@ -19,6 +19,7 @@ import {
 } from "@/lib/ventilation";
 
 export const Route = createFileRoute("/ventilation-plus")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Ventilation+ | محاسبه تهویه موضعی — OHS Plus" },
@@ -29,7 +30,24 @@ export const Route = createFileRoute("/ventilation-plus")({
       { property: "og:title", content: "Ventilation+ | محاسبه‌گر تهویه موضعی OHS Plus" },
       { property: "og:description", content: "طراحی مقدماتی سیستم تهویه موضعی بر پایه روش ACGIH با گزارش و فایل اکسل." },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://ohsplus.lovable.app/ventilation-plus" },
       { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [{ rel: "canonical", href: "https://ohsplus.lovable.app/ventilation-plus" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          name: "Ventilation+ — محاسبه‌گر طراحی تهویه موضعی",
+          applicationCategory: "EngineeringApplication",
+          operatingSystem: "Web",
+          inLanguage: "fa-IR",
+          url: "https://ohsplus.lovable.app/ventilation-plus",
+          offers: { "@type": "Offer", price: "0", priceCurrency: "IRR" },
+        }),
+      },
     ],
   }),
   component: VentilationPage,
