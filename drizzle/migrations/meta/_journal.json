@@ -36,6 +36,13 @@
       "when": 1796207973537,
       "tag": "0004_seed_warehouse_hazard_scenario",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796388499952,
+      "tag": "0005_restrict_public_article_poll_reads",
+      "breakpoints": true
     }
   ]
 }
