@@ -5,3 +5,7 @@
 - [x] Add Hazard+ scenario and hotspot editing in admin.
 - [x] Replace homepage Hazard+ artwork and remove page logo.
 - [x] Verify saved scenario and mobile/desktop presentation.
+- [x] Replace homepage and Ergo+ slogans and remove the unsupported top announcement.
+- [x] Redesign the closing invitation with an engineering mesh and the requested headline.
+- [x] Add horizontal product/article browsing and an explicit homepage navigation link.
+- [x] Verify homepage navigation and responsive presentation.
