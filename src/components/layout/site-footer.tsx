@@ -31,9 +31,9 @@ export function SiteFooter() {
   return (
     <footer className="bg-ink text-ink-foreground">
       <div aria-hidden="true" className="hazard-stripes h-2 w-full" />
-      <div className="container-page grid gap-10 py-14 md:grid-cols-4">
-        <div className="md:col-span-2">
-          <div className="flex items-center gap-3">
+      <div className="container-page grid grid-cols-2 gap-6 py-8 sm:gap-10 sm:py-14 md:grid-cols-4">
+        <div className="col-span-2 min-w-0">
+          <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3">
             <img
               src={logoAsset.url}
               alt="لوگوی OHS Plus"
@@ -42,7 +42,7 @@ export function SiteFooter() {
               loading="lazy"
               className="h-14 w-auto object-contain brightness-0 invert"
             />
-            <span className="text-sm font-semibold text-primary" dir="ltr">
+            <span className="min-w-0 text-xs font-semibold text-primary sm:text-sm" dir="ltr">
               Where OHS Professionals Connect
             </span>
           </div>
@@ -52,9 +52,9 @@ export function SiteFooter() {
           </p>
 
           <div className="mt-6 flex flex-col gap-2 text-sm text-ink-muted">
-            <a href="mailto:erfann.rag@gmail.com" className="flex items-center gap-2 hover:text-primary">
+            <a href="mailto:ohs.plus.pro@gmail.com" className="flex items-center gap-2 break-all hover:text-primary">
               <Mail className="size-4" aria-hidden="true" />
-              erfann.rag@gmail.com
+              ohs.plus.pro@gmail.com
             </a>
           </div>
 
@@ -76,7 +76,7 @@ export function SiteFooter() {
           </nav>
         ))}
       </div>
-      <div className="border-t border-white/10">
+      <div className="border-t border-ink-foreground/10">
         <div className="container-page py-6 text-xs text-ink-muted">
           © {new Date().getFullYear()} OHS Plus — تمامی حقوق محفوظ است.
         </div>

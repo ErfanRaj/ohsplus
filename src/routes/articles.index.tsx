@@ -128,35 +128,35 @@ function ArticlesPage() {
               مقاله‌ای با این فیلترها پیدا نشد.
             </p>
           ) : (
-            <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            <ul className="grid grid-cols-3 gap-2 sm:gap-4">
               {articles.map((article) => (
                 <li key={article.id}>
                   <Link to="/articles/$slug" params={{ slug: article.slug }} className="block h-full">
-                    <Card className="h-full overflow-hidden border-border/70 shadow-none transition-all hover:-translate-y-0.5 hover:border-primary/60">
+                    <Card className="h-full min-w-0 gap-2 overflow-hidden py-2 sm:gap-6 sm:py-6 border-border/70 shadow-none transition-all hover:-translate-y-0.5 hover:border-primary/60">
                       {article.cover_image_url ? (
                         <img
-                          src={resolveImageUrl(article.cover_image_url)!}
+                          src={resolveImageUrl(article.cover_image_url) ?? undefined}
                           alt={article.title}
                           loading="lazy"
-                          className="h-40 w-full object-cover"
+                          className="aspect-[4/3] w-full object-contain sm:aspect-auto sm:h-40"
                         />
                       ) : null}
-                      <CardContent className="flex h-full flex-col gap-3 p-5">
+                      <CardContent className="flex flex-1 flex-col gap-2 p-2 sm:gap-3 sm:p-5">
                         {article.categories ? (
-                          <span className="text-xs font-semibold text-accent">
+                          <span className="hidden text-xs font-semibold text-accent sm:block">
                             {article.categories.name}
                           </span>
                         ) : null}
-                        <h2 className="text-base leading-7 font-bold">{article.title}</h2>
-                        <p className="line-clamp-3 text-sm leading-7 text-muted-foreground">
+                        <h2 className="line-clamp-3 text-xs leading-5 font-bold sm:text-base sm:leading-7">{article.title}</h2>
+                        <p className="hidden line-clamp-3 text-sm leading-7 sm:block text-muted-foreground">
                           {article.excerpt}
                         </p>
-                        <div className="mt-auto flex items-center justify-between pt-3 text-xs text-muted-foreground">
+                        <div className="mt-auto flex flex-wrap items-center justify-between gap-1 pt-2 text-[10px] sm:pt-3 sm:text-xs text-muted-foreground">
                           <span className="flex items-center gap-1">
                             <Clock className="size-3.5" aria-hidden="true" />
                             {toFa(article.reading_minutes)} دقیقه مطالعه
                           </span>
-                          <span>{formatDateFa(article.published_at)}</span>
+                          <span className="hidden sm:inline">{formatDateFa(article.published_at)}</span>
                         </div>
                       </CardContent>
                     </Card>

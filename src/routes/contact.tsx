@@ -39,7 +39,7 @@ const schema = z.object({
   message: z.string().trim().min(10, { message: "متن پیام حداقل ۱۰ کاراکتر باشد" }).max(2000),
 });
 
-const CONTACT_EMAIL = "erfann.rag@gmail.com";
+const CONTACT_EMAIL = "ohs.plus.pro@gmail.com";
 
 const EMOJIS = [
   "🙂","👍","🙏","✅","⚠️","🦺","⛑️","🔧",

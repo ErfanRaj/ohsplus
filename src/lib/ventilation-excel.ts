@@ -105,7 +105,7 @@ export async function createVentWorkbook(input: VentInput, r: VentResult) {
     "هشدارها:",
     ...[...r.warnings, ...MANDATORY_WARNINGS].map((w) => "• " + w),
     "",
-    "برای طراحی دقیق‌تر و حرفه‌ای‌تر با ما در ارتباط باشید: erfann.rag@gmail.com",
+    "برای طراحی دقیق‌تر و حرفه‌ای‌تر با ما در ارتباط باشید: ohs.plus.pro@gmail.com",
   ];
   lines.forEach((l, i) => {
     const row = s2.addRow([l]);

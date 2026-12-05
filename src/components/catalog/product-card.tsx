@@ -24,14 +24,14 @@ export function ProductCard({
   const ratio = resolved === "large" ? "aspect-[4/3]" : "aspect-[16/10]";
 
   return (
-    <Card className="group relative h-full overflow-hidden border-border/70 shadow-none transition-all focus-within:border-primary/60 hover:-translate-y-0.5 hover:border-primary/60">
+    <Card className="group relative h-full min-w-0 gap-2 overflow-hidden py-2 sm:gap-6 sm:py-6 border-border/70 shadow-none transition-all focus-within:border-primary/60 hover:-translate-y-0.5 hover:border-primary/60">
       {showCover ? (
         product.cover_image_url ? (
           <img
-            src={resolveImageUrl(product.cover_image_url)!}
+            src={resolveImageUrl(product.cover_image_url) ?? undefined}
             alt=""
             loading="lazy"
-            className={`${ratio} w-full object-cover transition-transform duration-500 group-hover:scale-105`}
+            className={`${ratio} w-full object-contain transition-transform duration-500 group-hover:scale-105`}
           />
         ) : (
           <div
@@ -41,14 +41,14 @@ export function ProductCard({
           </div>
         )
       ) : null}
-      <CardContent className="flex h-full flex-col gap-4 p-5">
-        <div className="flex items-start justify-between gap-3">
+      <CardContent className="flex flex-1 flex-col gap-2 p-2 sm:gap-4 sm:p-5">
+        <div className="flex flex-col items-start justify-between gap-2 sm:flex-row sm:gap-3">
           <span
             className={`${showCover ? "hidden" : "flex"} size-11 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-primary/10 text-primary`}
           >
             {product.cover_image_url ? (
               <img
-                src={resolveImageUrl(product.cover_image_url)!}
+                src={resolveImageUrl(product.cover_image_url) ?? undefined}
                 alt=""
                 loading="lazy"
                 className="size-full object-cover"
@@ -57,14 +57,14 @@ export function ProductCard({
               <FileSpreadsheet className="size-5" aria-hidden="true" />
             )}
           </span>
-          <div className="relative z-20 flex shrink-0 items-center gap-2">
+          <div className="relative z-20 hidden shrink-0 items-center gap-2 sm:flex">
             {product.badge ? <Badge variant="secondary">{product.badge}</Badge> : null}
             <FavoriteButton productId={product.id} />
           </div>
         </div>
 
         <div className="space-y-2">
-          <h3 className="text-base leading-7 font-bold">
+          <h3 className="line-clamp-3 text-xs leading-5 font-bold sm:text-base sm:leading-7">
             {/* Stretched link: the whole card is clickable while nested controls stay usable. */}
             <Link
               to="/products/$slug"
@@ -74,16 +74,16 @@ export function ProductCard({
               {product.title}
             </Link>
           </h3>
-          <p className="text-xs text-muted-foreground">
+          <p className="hidden text-xs text-muted-foreground sm:block">
             {product.file_format ?? product.categories?.name ?? "فایل دیجیتال"}
           </p>
         </div>
 
-        <div className="mt-auto flex items-center justify-between gap-3 border-t border-border/70 pt-4">
-          <span className="font-display text-base font-extrabold text-primary">
+        <div className="mt-auto flex flex-col items-start justify-between gap-2 border-t border-border/70 pt-2 sm:flex-row sm:items-center sm:gap-3 sm:pt-4">
+          <span className="max-w-full break-words font-display text-[11px] font-extrabold text-primary sm:text-base">
             {formatToman(product.price_toman, product.is_free)}
           </span>
-          <span className="flex items-center gap-3 text-xs text-muted-foreground">
+          <span className="hidden items-center gap-3 text-xs text-muted-foreground sm:flex">
             <span className="flex items-center gap-1">
               <Star className="size-3.5 fill-primary text-primary" aria-hidden="true" />
               {toFa(product.rating_avg.toFixed(1).replace(".", "٫"))}

@@ -486,7 +486,7 @@ function Report({ input, r, onExcel }: { input: VentInput; r: ReturnType<typeof 
 function ContactBanner() {
   return (
     <a
-      href="mailto:erfann.rag@gmail.com?subject=%D8%B7%D8%B1%D8%A7%D8%AD%DB%8C%20%D8%AA%D9%87%D9%88%DB%8C%D9%87%20%D9%85%D9%88%D8%B6%D8%B9%DB%8C"
+      href="mailto:ohs.plus.pro@gmail.com?subject=%D8%B7%D8%B1%D8%A7%D8%AD%DB%8C%20%D8%AA%D9%87%D9%88%DB%8C%D9%87%20%D9%85%D9%88%D8%B6%D8%B9%DB%8C"
       className="group relative block overflow-hidden rounded-2xl border border-iso-cyan/40 bg-iso-navy text-iso-concrete shadow-[0_20px_50px_-20px_var(--iso-cyan)]"
     >
       <img src={ventBg} alt="" loading="lazy" width={1600} height={704} className="absolute inset-0 size-full object-cover opacity-60 transition-transform duration-700 group-hover:scale-105" />
@@ -499,9 +499,9 @@ function ContactBanner() {
         <p className="mt-3 leading-7 text-iso-concrete/80">
           بازدید میدانی، محاسبه کامل شبکه کانال، انتخاب فن و غبارگیر و ارائه نقشه اجرایی توسط کارشناسان OHS Plus.
         </p>
-        <span className="mt-5 inline-flex items-center gap-2 rounded-full border border-iso-cyan bg-iso-navy/70 px-5 py-2.5 font-bold shadow-[0_0_14px_var(--iso-cyan)] transition-colors group-hover:bg-iso-cyan group-hover:text-iso-navy">
+        <span className="mt-5 inline-flex max-w-full items-center gap-2 rounded-full border border-iso-cyan bg-iso-navy/70 px-3 py-2.5 text-xs font-bold sm:px-5 sm:text-base shadow-[0_0_14px_var(--iso-cyan)] transition-colors group-hover:bg-iso-cyan group-hover:text-iso-navy">
           <Mail className="size-4" />
-          <span dir="ltr" className="font-mono">erfann.rag@gmail.com</span>
+          <span dir="ltr" className="min-w-0 break-all font-mono">ohs.plus.pro@gmail.com</span>
         </span>
       </div>
     </a>

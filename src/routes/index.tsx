@@ -127,11 +127,11 @@ function HomePage() {
 
       <SiteHeader />
 
-      <main id="main" className="flex-1">
+      <main id="main" className="home-content min-w-0 flex-1">
         {/* Hero */}
         <section className="relative overflow-hidden bg-ink text-ink-foreground">
           <HeroSlideshow />
-          <div className="container-page relative py-20 md:py-32">
+          <div className="container-page relative py-10 sm:py-20 md:py-32">
             <div className="max-w-2xl">
               <h1 className="rise-in text-4xl leading-[1.5] font-extrabold sm:text-5xl md:text-6xl md:leading-[1.45]">
                 از دانشگاه تا <span className="glow-text">صنعت</span>
@@ -157,7 +157,7 @@ function HomePage() {
                 </Button>
               </div>
 
-              <dl className="mt-12 grid max-w-lg grid-cols-2 gap-6 sm:grid-cols-4">
+              <dl className="mt-12 grid max-w-lg grid-cols-4 gap-3 sm:gap-6">
                 {statItems.map((stat) => (
                   <div key={stat.label} className="flex flex-col">
                     <dd className="font-display text-2xl font-extrabold text-primary">
@@ -185,7 +185,7 @@ function HomePage() {
               <h2 id="categories-heading" className="text-2xl font-extrabold sm:text-3xl">
                 دسته‌بندی منابع
               </h2>
-              <p className="mt-2 text-sm text-muted-foreground">
+              <p className="mt-2 hidden text-sm text-muted-foreground sm:block">
                 هر آنچه برای مستندسازی و اجرای برنامه‌های HSE نیاز دارید.
               </p>
             </div>
@@ -197,7 +197,7 @@ function HomePage() {
             </Link>
           </div>
 
-          <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-6 grid grid-cols-3 gap-2 sm:mt-10 sm:gap-4">
             {CATEGORIES.map((cat) => (
               <li key={cat.title}>
                 <Link
@@ -206,13 +206,13 @@ function HomePage() {
                   className="block h-full"
                 >
                   <Card className="h-full border-border/70 shadow-none transition-all hover:-translate-y-0.5 hover:border-primary hover:shadow-soft">
-                    <CardContent className="flex h-full items-center gap-4 py-6">
-                      <span className="flex size-11 shrink-0 items-center justify-center rounded-md bg-secondary text-accent">
+                    <CardContent className="flex h-full flex-col items-center gap-2 p-2 text-center sm:flex-row sm:gap-4 sm:p-6 sm:text-start">
+                      <span className="flex size-8 shrink-0 sm:size-11 items-center justify-center rounded-md bg-secondary text-accent">
                         <cat.icon className="size-5" aria-hidden="true" />
                       </span>
-                      <div>
-                        <h3 className="text-base font-bold">{cat.title}</h3>
-                        <p className="mt-1.5 text-sm leading-6 text-muted-foreground">{cat.desc}</p>
+                      <div className="min-w-0">
+                        <h3 className="text-xs font-bold sm:text-base">{cat.title}</h3>
+                        <p className="mt-1.5 hidden text-sm leading-6 text-muted-foreground sm:block">{cat.desc}</p>
                       </div>
                     </CardContent>
                   </Card>
@@ -241,21 +241,21 @@ function HomePage() {
               items={featuredProducts.map((product) => {
                 const cover = resolveImageUrl(product.cover_image_url);
                 return (
-                  <Card className="group relative h-full cursor-pointer overflow-hidden border-border/70 shadow-soft transition-all hover:-translate-y-0.5 hover:border-primary active:scale-[0.99]">
-                    <div className="mx-6 flex h-32 items-center justify-center overflow-hidden rounded-md bg-ink">
+                  <Card className="group relative flex h-full min-w-0 flex-col gap-2 py-2 sm:gap-6 sm:py-6 cursor-pointer overflow-hidden border-border/70 shadow-soft transition-all hover:-translate-y-0.5 hover:border-primary active:scale-[0.99]">
+                    <div className="mx-2 flex aspect-[4/3] items-center justify-center overflow-hidden rounded-md bg-ink sm:mx-6 sm:aspect-auto sm:h-32">
                       {cover ? (
                         <img
                           src={cover}
                           alt={product.title}
                           loading="lazy"
-                          className="size-full object-cover"
+                          className="size-full object-contain"
                         />
                       ) : (
                         <FileSpreadsheet className="size-10 text-primary" aria-hidden="true" />
                       )}
                     </div>
-                    <CardContent className="flex h-full flex-col">
-                      <div className="flex items-center justify-between gap-2">
+                    <CardContent className="flex min-w-0 flex-1 flex-col px-2 sm:px-6">
+                      <div className="hidden items-center justify-between gap-2 sm:flex">
                         <div className="relative z-20 flex items-center gap-2">
                           {product.badge ? (
                             <Badge variant="secondary" className="font-semibold">
@@ -272,7 +272,7 @@ function HomePage() {
                           {toFa(product.rating_avg.toFixed(1).replace(".", "٫"))}
                         </span>
                       </div>
-                      <h3 className="mt-3 text-base leading-7 font-bold">
+                      <h3 className="mt-1 line-clamp-3 text-xs leading-5 font-bold sm:mt-3 sm:text-base sm:leading-7">
                         <Link
                           to="/products/$slug"
                           params={{ slug: product.slug }}
@@ -281,17 +281,17 @@ function HomePage() {
                           {product.title}
                         </Link>
                       </h3>
-                      <p className="mt-2 text-sm text-muted-foreground">
+                      <p className="mt-2 hidden text-sm text-muted-foreground sm:block">
                         {product.file_format ?? product.categories?.name ?? "فایل دیجیتال"}
                       </p>
-                      <div className="mt-6 flex items-center justify-between gap-3">
-                        <span className="font-display text-lg font-extrabold">
+                      <div className="mt-auto flex flex-col items-start justify-between gap-1 pt-3 sm:mt-6 sm:flex-row sm:items-center sm:gap-3 sm:pt-0">
+                        <span className="max-w-full break-words font-display text-[11px] font-extrabold sm:text-lg">
                           {formatToman(product.price_toman, product.is_free)}
                         </span>
-                        <Button size="sm" className="relative z-20 gap-1.5 font-bold" asChild>
+                        <Button size="sm" className="relative z-20 h-7 max-w-full gap-1 px-1.5 text-[10px] font-bold sm:h-8 sm:gap-1.5 sm:px-3 sm:text-sm" asChild>
                           <Link to="/products/$slug" params={{ slug: product.slug }}>
-                            <Download className="size-4" aria-hidden="true" />
-                            خرید و دانلود
+                            <Download className="size-3 shrink-0 sm:size-4" aria-hidden="true" />
+                            <span className="sm:hidden">دانلود</span><span className="hidden sm:inline">خرید و دانلود</span>
                           </Link>
                         </Button>
                       </div>
@@ -327,7 +327,7 @@ function HomePage() {
                 <Link
                   to="/articles/$slug"
                   params={{ slug: article.slug }}
-                  className="group block h-full"
+                  className="group block h-full min-w-0"
                 >
                   <article className="flex h-full flex-col overflow-hidden rounded-lg border border-border/70 bg-card transition-colors hover:border-primary">
                     {cover ? (
@@ -335,17 +335,17 @@ function HomePage() {
                         src={cover}
                         alt={article.title}
                         loading="lazy"
-                        className="h-40 w-full object-cover"
+                        className="aspect-[4/3] w-full object-contain sm:aspect-auto sm:h-40"
                       />
                     ) : null}
-                    <div className="flex h-full flex-col justify-center p-6">
-                      <span className="text-xs font-bold text-accent">
+                    <div className="flex flex-1 flex-col justify-center p-2 sm:p-6">
+                      <span className="hidden text-xs font-bold text-accent sm:block">
                         {article.categories?.name ?? "دانشنامه"}
                       </span>
-                      <h3 className="mt-3 text-base leading-7 font-bold group-hover:text-accent">
+                      <h3 className="mt-1 line-clamp-3 text-xs leading-5 font-bold sm:mt-3 sm:text-base sm:leading-7 group-hover:text-accent">
                         {article.title}
                       </h3>
-                      <p className="mt-4 text-xs text-muted-foreground">
+                      <p className="mt-2 text-[10px] text-muted-foreground sm:mt-4 sm:text-xs">
                         {toFa(article.reading_minutes)} دقیقه مطالعه
                       </p>
                     </div>

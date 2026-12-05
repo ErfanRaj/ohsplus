@@ -53,7 +53,7 @@ function CategoriesPage() {
           </div>
         </div>
 
-        <ul className="container-page grid gap-4 py-10 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="container-page grid grid-cols-3 gap-2 py-6 sm:gap-4 sm:py-10">
           {categories.map((cat) => (
             <li key={cat.id}>
               <Link
@@ -62,7 +62,7 @@ function CategoriesPage() {
                 className="block h-full"
               >
                 <Card className="h-full border-border/70 shadow-none transition-all hover:-translate-y-0.5 hover:border-primary/60">
-                  <CardContent className="space-y-2 p-5">
+                  <CardContent className="space-y-2 p-2 sm:p-5">
                     {cat.icon_url ? (
                       <img
                         src={resolveImageUrl(cat.icon_url as string)!}
@@ -71,10 +71,10 @@ function CategoriesPage() {
                         className="size-12 rounded-full border border-border/70 object-cover"
                       />
                     ) : null}
-                    <h2 className="text-base font-bold">{cat.name}</h2>
+                    <h2 className="text-xs font-bold sm:text-base">{cat.name}</h2>
 
-                    <p className="text-sm leading-7 text-muted-foreground">{cat.description}</p>
-                    <span className="inline-flex items-center gap-1 pt-2 text-xs font-semibold text-accent">
+                    <p className="hidden text-sm leading-7 text-muted-foreground sm:block">{cat.description}</p>
+                    <span className="inline-flex flex-wrap items-center gap-1 pt-2 text-[10px] sm:text-xs font-semibold text-accent">
                       مشاهده منابع
                       <ArrowLeft className="size-3.5" aria-hidden="true" />
                     </span>

@@ -95,7 +95,7 @@ function ProductsPage() {
               <SlidersHorizontal className="size-4" aria-hidden="true" />
               دسته‌بندی‌ها
             </h2>
-            <ul className="space-y-1 text-sm">
+            <ul className="grid grid-cols-3 gap-1 text-xs sm:text-sm lg:block lg:space-y-1">
               <li>
                 <Link
                   to="/products"
@@ -123,7 +123,7 @@ function ProductsPage() {
             </ul>
           </aside>
 
-          <section aria-label="نتایج">
+          <section className="min-w-0" aria-label="نتایج">
             <div className="flex flex-wrap items-center gap-3">
               <div className="relative min-w-56 flex-1">
                 <Search
@@ -168,7 +168,7 @@ function ProductsPage() {
                 نتیجه‌ای مطابق فیلترهای شما پیدا نشد.
               </p>
             ) : (
-              <ul className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              <ul className="mt-6 grid grid-cols-3 gap-2 sm:gap-4">
                 {products.map((product) => (
                   <li key={product.id}>
                     <ProductCard product={product} />

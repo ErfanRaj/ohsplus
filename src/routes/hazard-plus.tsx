@@ -92,7 +92,7 @@ function HazardPage() {
     {scenario ? <HazardGame key={scenario.id} scenario={scenario} onOpenGuide={() => setShowGuide(true)} /> : <section className="container-page py-16"><h1 className="text-4xl font-bold" dir="ltr">HAZARD+</h1><p className="mt-5">هنوز سناریوی فعالی وجود ندارد.</p></section>}
     {showGuide && (
       <div className="fixed inset-0 z-50 flex items-center justify-center bg-hz-steel/80 p-4 backdrop-blur-sm" onClick={closeGuide}>
-        <div className="w-full max-w-lg overflow-hidden rounded-2xl border border-hz-amber/50 bg-hz-steel shadow-2xl" onClick={(e) => e.stopPropagation()} role="dialog" aria-label="راهنمای شروع Hazard+">
+        <div className="max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-2xl border border-hz-amber/50 bg-hz-steel shadow-2xl" onClick={(e) => e.stopPropagation()} role="dialog" aria-label="راهنمای شروع Hazard+">
           <div className="hz-stripes h-2" />
           <div className="p-6">
             <div className="flex items-start justify-between gap-4">
@@ -165,7 +165,7 @@ function HazardGame({ scenario, onOpenGuide }: { scenario: Scenario; onOpenGuide
               <div className="mt-2 h-3 overflow-hidden rounded-full bg-iso-concrete/15">
                 <div className="h-full rounded-full bg-hz-amber transition-all duration-500" style={{ width: `${(found.length / total) * 100}%` }} />
               </div>
-              <div className="mt-3 flex gap-2">
+              <div className="mt-3 flex flex-wrap gap-2">
                 <Button size="sm" variant="secondary" onClick={showHint} disabled={done}><Lightbulb className="size-4" /> راهنما</Button>
                 <Button size="sm" variant="ghost" onClick={() => { setFound([]); setActive(null); setHint(null); }}><RotateCcw className="size-4" /> شروع دوباره</Button>
                 <Button size="sm" variant="ghost" onClick={onOpenGuide}><HelpCircle className="size-4" /> آموزش</Button>
@@ -173,9 +173,9 @@ function HazardGame({ scenario, onOpenGuide }: { scenario: Scenario; onOpenGuide
             </div>
           </div>
 
-          <div className="mt-8 overflow-x-auto rounded-2xl border-2 border-hz-amber/40 shadow-[0_20px_60px_-20px_var(--hz-amber)]">
-            <div className="relative min-w-[720px] cursor-crosshair select-none" onClick={onSceneClick} role="application" aria-label="تصویر کارگاه برای شناسایی خطر">
-              <img src={resolveImageUrl(scenario.image_url) ?? ""} alt={scenario.title} className="block w-full" draggable={false} />
+          <div className="mt-6 overflow-hidden rounded-lg sm:mt-8 border-2 border-hz-amber/40 shadow-[0_20px_60px_-20px_var(--hz-amber)]">
+            <div className="relative w-full cursor-crosshair select-none" onClick={onSceneClick} role="application" aria-label="تصویر کارگاه برای شناسایی خطر">
+              <img src={resolveImageUrl(scenario.image_url) ?? ""} alt={scenario.title} className="block h-auto w-full" draggable={false} />
               <span aria-hidden="true" className="hz-scan pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-transparent via-hz-amber/10 to-transparent" />
               {hazards.map((h, i) => {
                 const isFound = found.includes(h.id);
@@ -186,17 +186,17 @@ function HazardGame({ scenario, onOpenGuide }: { scenario: Scenario; onOpenGuide
                     key={h.id}
                     type="button"
                     onClick={(e) => { e.stopPropagation(); setActive(h); }}
-                    className="absolute -translate-x-1/2 -translate-y-1/2"
+                    className="absolute size-7 -translate-x-1/2 -translate-y-1/2 p-0 sm:size-10"
                     style={{ left: `${h.x}%`, top: `${h.y}%` }}
                     aria-label={h.title}
                   >
                     {isFound ? (
-                      <span className="relative grid size-10 place-items-center">
+                      <span className="relative grid size-6 place-items-center sm:size-10">
                         <span className="hz-ping absolute inset-0 rounded-full border-2 border-hz-amber" />
-                        <span dir="ltr" className="relative grid size-9 place-items-center rounded-full border-2 border-hz-steel bg-hz-amber font-black text-hz-steel">{i + 1}</span>
+                        <span dir="ltr" className="relative grid size-6 place-items-center rounded-full text-[10px] sm:size-9 sm:text-base border-2 border-hz-steel bg-hz-amber font-black text-hz-steel">{i + 1}</span>
                       </span>
                     ) : (
-                      <span className="block size-28 animate-pulse rounded-full border-2 border-dashed border-hz-amber/80 bg-hz-amber/10" />
+                      <span className="block size-10 animate-pulse sm:size-28 rounded-full border-2 border-dashed border-hz-amber/80 bg-hz-amber/10" />
                     )}
                   </Button>
                 );

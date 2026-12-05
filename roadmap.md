@@ -9,3 +9,7 @@
 - [x] Redesign the closing invitation with an engineering mesh and the requested headline.
 - [x] Add horizontal product/article browsing and an explicit homepage navigation link.
 - [x] Verify homepage navigation and responsive presentation.
+- [ ] Replace all business contact email locations, including exported reports.
+- [ ] Move carousel controls beside rows and compact mobile cards/categories/ads.
+- [ ] Fit Hazard+ scenes to phones and verify other public page dimensions.
+- [ ] Verify mobile/desktop browsing and relevant calculation/export tests.

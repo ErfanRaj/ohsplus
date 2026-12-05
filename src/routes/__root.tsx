@@ -137,7 +137,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               description:
                 "مرجع منابع دیجیتال بهداشت حرفه‌ای، ایمنی و HSE برای کارشناسان و سازمان‌ها.",
               url: "/",
-              email: "erfann.rag@gmail.com",
+              email: "ohs.plus.pro@gmail.com",
               logo: {
                 "@type": "ImageObject",
                 "@id": "/#logo",
@@ -152,7 +152,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
                 {
                   "@type": "ContactPoint",
                   contactType: "customer support",
-                  email: "erfann.rag@gmail.com",
+                  email: "ohs.plus.pro@gmail.com",
                   availableLanguage: ["fa", "en"],
                 },
               ],
