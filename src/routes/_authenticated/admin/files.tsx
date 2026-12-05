@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/_authenticated/admin/files")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: "لینک دانلود محصولات | OHS Plus" },

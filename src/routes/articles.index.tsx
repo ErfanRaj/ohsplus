@@ -14,6 +14,7 @@ import { resolveImageUrl } from "@/lib/uploads";
 type ArticleSearch = { q: string; category: string };
 
 export const Route = createFileRoute("/articles/")({
+  staticData: { sitemap: true },
   validateSearch: (search: Record<string, unknown>): ArticleSearch => ({
     q: typeof search.q === "string" ? search.q : "",
     category: typeof search.category === "string" ? search.category : "",

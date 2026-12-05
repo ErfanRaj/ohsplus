@@ -7,6 +7,7 @@ import { createFileRoute } from "@tanstack/react-router";
  * URLs that eventually expire.
  */
 export const Route = createFileRoute("/api/public/media/$")({
+  staticData: { sitemap: false },
   server: {
     handlers: {
       GET: async ({ params }) => {

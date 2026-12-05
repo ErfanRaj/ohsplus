@@ -19,6 +19,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { formatToman, toFa } from "@/lib/catalog";
 
 export const Route = createFileRoute("/checkout")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: "تکمیل سفارش | OHS Plus" },

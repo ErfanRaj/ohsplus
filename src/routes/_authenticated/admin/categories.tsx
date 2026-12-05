@@ -6,6 +6,7 @@ import { adminListQuery } from "@/lib/admin";
 import { toFa } from "@/lib/catalog";
 
 export const Route = createFileRoute("/_authenticated/admin/categories")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: "مدیریت دسته‌بندی‌ها | OHS Plus" },

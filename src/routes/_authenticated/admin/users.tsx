@@ -31,6 +31,7 @@ import {
 import { formatDateFa } from "@/lib/catalog";
 
 export const Route = createFileRoute("/_authenticated/admin/users")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: "مدیریت کاربران | OHS Plus" },

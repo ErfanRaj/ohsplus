@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { CrudPage } from "@/components/admin/crud-page";
 
 export const Route = createFileRoute("/_authenticated/admin/banners")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: "مدیریت بنرهای تبلیغاتی | OHS Plus" },

@@ -36,6 +36,7 @@ import { resolveImageUrl } from "@/lib/uploads";
 
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "OHS Plus | مرجع منابع تخصصی HSE و بهداشت حرفه‌ای" },

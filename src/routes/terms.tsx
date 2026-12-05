@@ -40,6 +40,7 @@ const SECTIONS = [
 ];
 
 export const Route = createFileRoute("/terms")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "قوانین و مقررات | OHS Plus" },

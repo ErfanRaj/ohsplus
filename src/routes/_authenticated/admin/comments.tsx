@@ -21,6 +21,7 @@ import { formatDateFa } from "@/lib/catalog";
 import { COMMENT_STATUS_LABELS, deleteComment, moderateComment } from "@/lib/comments";
 
 export const Route = createFileRoute("/_authenticated/admin/comments")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: "مدیریت دیدگاه‌ها | OHS Plus" },

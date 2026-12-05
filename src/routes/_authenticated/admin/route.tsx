@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { isStaffQuery } from "@/lib/admin";
 
 export const Route = createFileRoute("/_authenticated/admin")({
+  staticData: { sitemap: false },
   component: AdminLayout,
 });
 

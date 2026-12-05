@@ -4,6 +4,7 @@ import { CrudPage } from "@/components/admin/crud-page";
 import { formatDateFa } from "@/lib/catalog";
 
 export const Route = createFileRoute("/_authenticated/admin/tags")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: "مدیریت برچسب‌ها | OHS Plus" },

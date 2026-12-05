@@ -7,6 +7,7 @@ import { adminListQuery, STATUS_LABELS } from "@/lib/admin";
 import { formatToman, toFa } from "@/lib/catalog";
 
 export const Route = createFileRoute("/_authenticated/admin/products")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: "مدیریت محصولات | OHS Plus" },

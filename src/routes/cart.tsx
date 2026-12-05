@@ -12,6 +12,7 @@ import { formatToman, toFa } from "@/lib/catalog";
 import { resolveImageUrl } from "@/lib/uploads";
 
 export const Route = createFileRoute("/cart")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: "سبد خرید | OHS Plus" },

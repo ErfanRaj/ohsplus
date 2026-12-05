@@ -34,6 +34,7 @@ import { myDownloadsQuery, myOrdersQuery, ORDER_STATUS_LABELS } from "@/lib/orde
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: "پیشخوان من | OHS Plus" },

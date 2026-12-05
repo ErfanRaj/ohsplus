@@ -10,6 +10,7 @@ import { categoriesQuery } from "@/lib/catalog";
 import { resolveImageUrl } from "@/lib/uploads";
 
 export const Route = createFileRoute("/categories/")({
+  staticData: { sitemap: true },
   loader: ({ context }) => {
     context.queryClient.ensureQueryData(categoriesQuery());
   },

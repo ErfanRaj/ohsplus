@@ -20,6 +20,7 @@ import { categoriesQuery, productsQuery, toFa } from "@/lib/catalog";
 type ProductSearch = { q: string; category: string; sort: string };
 
 export const Route = createFileRoute("/products/")({
+  staticData: { sitemap: true },
   validateSearch: (search: Record<string, unknown>): ProductSearch => ({
     q: typeof search.q === "string" ? search.q : "",
     category: typeof search.category === "string" ? search.category : "",

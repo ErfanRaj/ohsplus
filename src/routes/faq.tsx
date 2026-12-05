@@ -38,6 +38,7 @@ const FAQS = [
 ];
 
 export const Route = createFileRoute("/faq")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "سوالات متداول | OHS Plus" },

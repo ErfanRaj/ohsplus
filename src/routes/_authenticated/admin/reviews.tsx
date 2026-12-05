@@ -18,6 +18,7 @@ import { adminListQuery, deleteRow, upsertRow } from "@/lib/admin";
 import { formatDateFa, toFa } from "@/lib/catalog";
 
 export const Route = createFileRoute("/_authenticated/admin/reviews")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: "مدیریت دیدگاه‌ها | OHS Plus" },

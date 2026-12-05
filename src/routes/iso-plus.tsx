@@ -15,6 +15,7 @@ import { resolveImageUrl } from "@/lib/uploads";
 const STANDARDS = ["همه", "ISO 45001", "ISO 14001", "ISO 9001", "IMS"];
 
 export const Route = createFileRoute("/iso-plus")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "ISO+ | استانداردهای ایزو — OHS Plus" },

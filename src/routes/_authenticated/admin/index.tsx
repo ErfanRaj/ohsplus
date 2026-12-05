@@ -7,6 +7,7 @@ import { adminStatsQuery } from "@/lib/admin";
 import { toFa } from "@/lib/catalog";
 
 export const Route = createFileRoute("/_authenticated/admin/")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: "پنل مدیریت | OHS Plus" },

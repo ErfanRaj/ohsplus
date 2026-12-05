@@ -18,6 +18,7 @@ import { resolveImageUrl, uploadImage, ACCEPTED_IMAGE_TYPES } from "@/lib/upload
 import type { Json } from "@/integrations/supabase/types";
 
 export const Route = createFileRoute("/_authenticated/admin/hazards")({
+  staticData: { sitemap: false },
   head: () => ({ meta: [
     { title: "مدیریت سناریوهای Hazard+ | OHS Plus" }, { name: "description", content: "ویرایش تصاویر، نقاط خطر، روش‌های کنترل و مراجع آموزشی Hazard+." },
     { property: "og:title", content: "مدیریت Hazard+ | OHS Plus" }, { property: "og:description", content: "مدیریت سناریوهای آموزش ایمنی OHS Plus." },

@@ -42,6 +42,7 @@ import { adminListQuery, deleteRow, slugify, STATUS_LABELS, upsertRow } from "@/
 import { formatDateFa, toFa } from "@/lib/catalog";
 
 export const Route = createFileRoute("/_authenticated/admin/articles")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: "مدیریت مقالات | OHS Plus" },

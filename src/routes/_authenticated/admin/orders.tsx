@@ -26,6 +26,7 @@ import { formatDateFa, formatToman, toFa } from "@/lib/catalog";
 import { adminOrdersQuery, ORDER_STATUS_LABELS, updateOrderStatus } from "@/lib/orders";
 
 export const Route = createFileRoute("/_authenticated/admin/orders")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: "مدیریت سفارش‌ها | OHS Plus" },
