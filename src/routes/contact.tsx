@@ -1,3 +1,4 @@
+import { CONTACT_EMAIL } from "@/lib/site-contact";
 import { createFileRoute } from "@tanstack/react-router";
 import { Clock, Mail, MapPin, Send, Smile } from "lucide-react";
 import { useState } from "react";
@@ -39,7 +40,6 @@ const schema = z.object({
   message: z.string().trim().min(10, { message: "متن پیام حداقل ۱۰ کاراکتر باشد" }).max(2000),
 });
 
-const CONTACT_EMAIL = "ohs.plus.pro@gmail.com";
 
 const EMOJIS = [
   "🙂","👍","🙏","✅","⚠️","🦺","⛑️","🔧",

@@ -72,7 +72,8 @@ export const Route = createFileRoute("/articles/$slug")({
 function ArticleDetailPage() {
   const { slug } = Route.useParams();
   const { data } = useSuspenseQuery(articleQuery(slug));
-  const article = data!;
+  if (!data) throw notFound();
+  const article = data;
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -99,9 +100,9 @@ function ArticleDetailPage() {
           <h1 className="mt-3 text-2xl leading-10 font-extrabold sm:text-3xl">{article.title}</h1>
           {article.cover_image_url ? (
             <img
-              src={resolveImageUrl(article.cover_image_url)!}
+              src={resolveImageUrl(article.cover_image_url) ?? undefined}
               alt={article.title}
-              className="mt-6 max-h-[26rem] w-full rounded-xl border border-border/70 object-cover"
+              className="mt-6 h-auto max-h-[26rem] w-full rounded-xl border border-border/70 object-contain"
             />
           ) : null}
           <div className="mt-3 flex flex-wrap items-center gap-4 text-xs text-muted-foreground">

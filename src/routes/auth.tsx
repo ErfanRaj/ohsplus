@@ -32,6 +32,8 @@ export const Route = createFileRoute("/auth")({
       { property: "og:title", content: "ورود و ثبت‌نام | OHS Plus" },
       { property: "og:description", content: "دسترسی به پیشخوان، خریدها و دانلودهای شما." },
       { property: "og:url", content: "/auth" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
     ],
     links: [{ rel: "canonical", href: "/auth" }],

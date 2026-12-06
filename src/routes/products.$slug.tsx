@@ -93,10 +93,11 @@ export const Route = createFileRoute("/products/$slug")({
 function ProductDetailPage() {
   const { slug } = Route.useParams();
   const { data } = useSuspenseQuery(productQuery(slug));
-  const product = data!.product;
+  const product = data?.product;
   const { data: related } = useQuery(
-    relatedProductsQuery(product.categories?.slug ?? null, product.slug),
+    relatedProductsQuery(product?.categories?.slug ?? null, product?.slug ?? slug),
   );
+  if (!data || !product) throw notFound();
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -128,8 +129,8 @@ function ProductDetailPage() {
                   </Link>
                 ) : null}
               </div>
-              <div className="flex items-start justify-between gap-3">
-                <h1 className="text-2xl leading-10 font-extrabold sm:text-3xl">{product.title}</h1>
+              <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
+                <h1 className="min-w-0 text-2xl leading-10 font-extrabold sm:text-3xl">{product.title}</h1>
                 <FavoriteButton productId={product.id} size="lg" className="mt-1" />
               </div>
 
@@ -152,21 +153,21 @@ function ProductDetailPage() {
 
             {product.cover_image_url ? (
               <img
-                src={resolveImageUrl(product.cover_image_url)!}
+                src={resolveImageUrl(product.cover_image_url) ?? undefined}
                 alt={product.title}
-                className="max-h-96 w-full rounded-lg border border-border/70 object-cover"
+                className="h-auto max-h-96 w-full rounded-lg border border-border/70 object-contain"
               />
             ) : null}
 
-            {data!.images.length > 0 ? (
+            {data.images.length > 0 ? (
               <ul className="grid gap-3 sm:grid-cols-2">
-                {data!.images.map((image) => (
+                {data.images.map((image) => (
                   <li key={image.id}>
                     <img
-                      src={resolveImageUrl(image.url)!}
+                      src={resolveImageUrl(image.url) ?? undefined}
                       alt={image.alt ?? product.title}
                       loading="lazy"
-                      className="w-full rounded-lg border border-border/70 object-cover"
+                      className="h-auto w-full rounded-lg border border-border/70 object-contain"
                     />
                   </li>
                 ))}
@@ -193,13 +194,13 @@ function ProductDetailPage() {
               <h2 id="reviews-heading" className="text-lg font-extrabold">
                 نظرات کاربران
               </h2>
-              {data!.reviews.length === 0 ? (
+              {data.reviews.length === 0 ? (
                 <p className="text-sm text-muted-foreground">
                   هنوز نظری برای این منبع ثبت نشده است.
                 </p>
               ) : (
                 <ul className="space-y-4">
-                  {data!.reviews.map((review) => (
+                  {data.reviews.map((review) => (
                     <li key={review.id} className="rounded-lg border border-border/70 p-4">
                       <div className="flex items-center gap-1 text-primary">
                         {Array.from({ length: review.rating }).map((_, index) => (
@@ -258,7 +259,7 @@ function ProductDetailPage() {
             <h2 id="related-heading" className="text-lg font-extrabold">
               منابع مرتبط
             </h2>
-            <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-6 grid grid-cols-3 gap-2 sm:gap-4">
               {related.map((item) => (
                 <li key={item.id}>
                   <ProductCard product={item} />

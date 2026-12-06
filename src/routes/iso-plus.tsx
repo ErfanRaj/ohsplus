@@ -30,6 +30,8 @@ export const Route = createFileRoute("/iso-plus")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: isoBanner.url },
+      { name: "twitter:image", content: isoBanner.url },
     ],
   }),
   component: IsoPlusPage,
@@ -74,7 +76,7 @@ function IsoPlusPage() {
           <img
             src={isoBanner.url}
             alt=""
-            className="h-36 w-full object-cover object-[18%_center] sm:h-44 md:hidden"
+            className="block h-auto w-full object-contain md:hidden"
           />
           <div className="container-page relative py-10 md:py-28">
             <div className="mr-auto max-w-xl md:mr-0">
@@ -146,7 +148,7 @@ function IsoPlusPage() {
           {isLoading ? (
             <p className="mt-6 text-iso-navy/70">در حال بارگذاری…</p>
           ) : products.length ? (
-            <ul className="mt-8 grid gap-6 sm:grid-cols-2 md:grid-cols-3">
+            <ul className="mt-6 grid grid-cols-3 gap-2 sm:mt-8 sm:gap-6">
               {products.map((p) => (
                 <li key={p.id}>
                   <ProductCard product={p} size="cover" />
@@ -165,7 +167,7 @@ function IsoPlusPage() {
             <BookOpen className="size-6 text-iso-green" /> مقالات و آموزش‌های ISO
           </h2>
           {articles.length ? (
-            <ul className="mt-8 grid gap-6 sm:grid-cols-2 md:grid-cols-3">
+            <ul className="mt-6 grid grid-cols-3 gap-2 sm:mt-8 sm:gap-6">
               {articles.map((a) => {
                 const cover = resolveImageUrl(a.cover_image_url);
                 return (
@@ -180,17 +182,17 @@ function IsoPlusPage() {
                           src={cover}
                           alt={a.title}
                           loading="lazy"
-                          className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                          className="aspect-[16/10] w-full object-contain transition-transform duration-500 group-hover:scale-105"
                         />
                       ) : (
                         <div className="flex aspect-[16/10] w-full items-center justify-center bg-iso-navy text-iso-green">
                           <BookOpen className="size-10" aria-hidden="true" />
                         </div>
                       )}
-                      <div className="p-5">
-                        <h3 className="font-bold leading-7 group-hover:text-iso-navy">{a.title}</h3>
+                      <div className="p-2 sm:p-5">
+                        <h3 className="line-clamp-3 text-xs font-bold leading-5 group-hover:text-iso-navy sm:text-base sm:leading-7">{a.title}</h3>
                         {a.excerpt ? (
-                          <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">{a.excerpt}</p>
+                          <p className="mt-2 hidden line-clamp-2 text-sm text-muted-foreground sm:block">{a.excerpt}</p>
                         ) : null}
                       </div>
                     </Link>

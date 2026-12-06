@@ -1,3 +1,4 @@
+import { CONTACT_EMAIL } from "@/lib/site-contact";
 import { MANDATORY_WARNINGS, type VentInput, type VentResult } from "./ventilation";
 
 /** Two-sheet workbook: all inputs/outputs in one table, plus a plain-language guide. */
@@ -105,7 +106,7 @@ export async function createVentWorkbook(input: VentInput, r: VentResult) {
     "هشدارها:",
     ...[...r.warnings, ...MANDATORY_WARNINGS].map((w) => "• " + w),
     "",
-    "برای طراحی دقیق‌تر و حرفه‌ای‌تر با ما در ارتباط باشید: ohs.plus.pro@gmail.com",
+    `برای طراحی دقیق‌تر و حرفه‌ای‌تر با ما در ارتباط باشید: ${CONTACT_EMAIL}`,
   ];
   lines.forEach((l, i) => {
     const row = s2.addRow([l]);

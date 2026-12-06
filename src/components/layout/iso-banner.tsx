@@ -34,7 +34,7 @@ export function IsoBanner() {
             src={isoBanner.url}
             alt="ISO+ — استانداردهای ایزو"
             loading="lazy"
-            className="aspect-[16/6] w-full object-cover transition-transform duration-700 group-hover:scale-105"
+            className="h-auto w-full object-contain transition-transform duration-700 motion-safe:group-hover:scale-105 sm:aspect-[16/6]"
           />
           {/* right-side tagline */}
           <span

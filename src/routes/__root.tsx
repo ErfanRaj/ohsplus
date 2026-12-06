@@ -1,3 +1,4 @@
+import { CONTACT_EMAIL } from "@/lib/site-contact";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -137,7 +138,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               description:
                 "مرجع منابع دیجیتال بهداشت حرفه‌ای، ایمنی و HSE برای کارشناسان و سازمان‌ها.",
               url: "/",
-              email: "ohs.plus.pro@gmail.com",
+              email: CONTACT_EMAIL,
               logo: {
                 "@type": "ImageObject",
                 "@id": "/#logo",
@@ -152,7 +153,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
                 {
                   "@type": "ContactPoint",
                   contactType: "customer support",
-                  email: "ohs.plus.pro@gmail.com",
+                  email: CONTACT_EMAIL,
                   availableLanguage: ["fa", "en"],
                 },
               ],

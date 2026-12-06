@@ -19,6 +19,8 @@ export const Route = createFileRoute("/reset-password")({
       { property: "og:title", content: "تعیین رمز عبور جدید | OHS Plus" },
       { property: "og:description", content: "بازیابی دسترسی به حساب کاربری OHS Plus." },
       { property: "og:url", content: "/reset-password" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
     ],
     links: [{ rel: "canonical", href: "/reset-password" }],

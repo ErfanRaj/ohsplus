@@ -42,6 +42,8 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
       { property: "og:title", content: "پیشخوان من | OHS Plus" },
       { property: "og:description", content: "دسترسی سریع به علاقه‌مندی‌ها و اطلاعات حساب." },
       { property: "og:url", content: "/dashboard" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
     ],
     links: [{ rel: "canonical", href: "/dashboard" }],

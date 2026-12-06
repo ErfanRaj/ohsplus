@@ -1,3 +1,4 @@
+import { CONTACT_EMAIL, CONTACT_HREF } from "@/lib/site-contact";
 import { Link } from "@tanstack/react-router";
 import { Mail } from "lucide-react";
 
@@ -52,9 +53,9 @@ export function SiteFooter() {
           </p>
 
           <div className="mt-6 flex flex-col gap-2 text-sm text-ink-muted">
-            <a href="mailto:ohs.plus.pro@gmail.com" className="flex items-center gap-2 break-all hover:text-primary">
+            <a href={CONTACT_HREF} className="flex items-center gap-2 break-all hover:text-primary">
               <Mail className="size-4" aria-hidden="true" />
-              ohs.plus.pro@gmail.com
+              {CONTACT_EMAIL}
             </a>
           </div>
 
