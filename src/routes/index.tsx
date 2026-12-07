@@ -255,7 +255,7 @@ function HomePage() {
                       )}
                     </div>
                     <CardContent className="flex min-w-0 flex-1 flex-col px-2 sm:px-6">
-                      <div className="hidden items-center justify-between gap-2 sm:flex">
+                      <div className="hidden items-center justify-between gap-2 lg:flex">
                         <div className="relative z-20 flex items-center gap-2">
                           {product.badge ? (
                             <Badge variant="secondary" className="font-semibold">
@@ -272,7 +272,7 @@ function HomePage() {
                           {toFa(product.rating_avg.toFixed(1).replace(".", "٫"))}
                         </span>
                       </div>
-                      <h3 className="mt-1 line-clamp-3 text-xs leading-5 font-bold sm:mt-3 sm:text-base sm:leading-7">
+                      <h3 className="mt-1 min-h-15 line-clamp-3 text-xs leading-5 font-bold sm:mt-3 sm:min-h-21 sm:text-base sm:leading-7">
                         <Link
                           to="/products/$slug"
                           params={{ slug: product.slug }}
@@ -281,17 +281,17 @@ function HomePage() {
                           {product.title}
                         </Link>
                       </h3>
-                      <p className="mt-2 hidden text-sm text-muted-foreground sm:block">
+                      <p className="mt-2 hidden min-h-10 text-sm text-muted-foreground sm:block">
                         {product.file_format ?? product.categories?.name ?? "فایل دیجیتال"}
                       </p>
-                      <div className="mt-auto flex flex-col items-start justify-between gap-1 pt-3 sm:mt-6 sm:flex-row sm:items-center sm:gap-3 sm:pt-0">
-                        <span className="max-w-full break-words font-display text-[11px] font-extrabold sm:text-lg">
+                      <div className="mt-auto flex flex-col items-start justify-between gap-1 pt-3 sm:gap-2 xl:flex-row xl:items-center xl:gap-3">
+                        <span className="max-w-full break-words font-display text-[11px] font-extrabold sm:text-sm xl:text-lg">
                           {formatToman(product.price_toman, product.is_free)}
                         </span>
                         <Button size="sm" className="relative z-20 h-7 max-w-full gap-1 px-1.5 text-[10px] font-bold sm:h-8 sm:gap-1.5 sm:px-3 sm:text-sm" asChild>
                           <Link to="/products/$slug" params={{ slug: product.slug }}>
                             <Download className="size-3 shrink-0 sm:size-4" aria-hidden="true" />
-                            <span className="sm:hidden">دانلود</span><span className="hidden sm:inline">خرید و دانلود</span>
+                            <span className="xl:hidden">دانلود</span><span className="hidden xl:inline">خرید و دانلود</span>
                           </Link>
                         </Button>
                       </div>

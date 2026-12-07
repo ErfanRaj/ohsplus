@@ -18,7 +18,7 @@ export function Carousel({
   description,
   action,
   items,
-  itemClassName = "h-full min-w-0 w-[calc((100%-1rem)/3)] sm:w-[calc((100%-2.5rem)/3)]",
+  itemClassName = "min-w-0 w-[calc((100%-1rem)/3)] sm:w-[calc((100%-2.5rem)/3)]",
 }: CarouselProps) {
   const scrollerRef = useRef<HTMLDivElement>(null);
   const [edges, setEdges] = useState({ start: false, end: true });
@@ -82,7 +82,7 @@ export function Carousel({
           className="no-scrollbar flex min-w-0 snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain pb-2 sm:gap-5 motion-safe:scroll-smooth"
         >
           {items.map((item, index) => (
-            <div key={index} className={`shrink-0 snap-start ${itemClassName}`}>
+            <div key={index} className={`flex shrink-0 snap-start [&>*]:h-auto [&>*]:flex-1 ${itemClassName}`}>
               {item}
             </div>
           ))}
