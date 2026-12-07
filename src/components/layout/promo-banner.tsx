@@ -45,10 +45,10 @@ export function PromoBanner() {
               href={banner.link_url}
               target={external ? "_blank" : undefined}
               rel={external ? "noopener noreferrer sponsored" : undefined}
-              className="group relative flex min-w-0 flex-col overflow-hidden rounded-lg border border-border bg-ink shadow-soft transition-all duration-500 hover:-translate-y-1 hover:shadow-lift active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="group relative flex min-w-0 flex-col overflow-hidden rounded-lg border border-border bg-ink shadow-soft sm:rounded-3xl sm:shadow-lift transition-all duration-500 hover:-translate-y-1 hover:shadow-lift active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               <div
-                className={`relative w-full ${single ? "sm:aspect-[3/1] md:max-h-[300px]" : "sm:aspect-[16/9] sm:min-h-[220px]"}`}
+                className={`relative aspect-square w-full ${single ? "sm:aspect-[3/1] md:max-h-[300px]" : "sm:aspect-[16/9] sm:min-h-[220px]"}`}
               >
                 <img
                   src={img ?? fallbackImage}
@@ -56,21 +56,21 @@ export function PromoBanner() {
                   loading="lazy"
                   width={1920}
                   height={640}
-                  className="block h-auto w-full object-contain transition-transform duration-700 motion-safe:group-hover:scale-105 sm:absolute sm:inset-0 sm:h-full"
+                  className="absolute inset-0 h-full w-full object-cover object-left transition-transform duration-700 motion-safe:group-hover:scale-105"
                 />
-                <div className="absolute inset-0 hidden bg-gradient-to-l from-ink/95 via-ink/50 to-transparent sm:block" />
+                <div className="absolute inset-0 bg-gradient-to-t from-ink/95 via-ink/40 to-transparent sm:bg-gradient-to-l sm:via-ink/50" />
                 <div className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-ink-foreground/15 to-transparent opacity-0 transition-all duration-1000 group-hover:left-[120%] group-hover:opacity-100" />
 
                 <div
-                  className={`relative flex min-w-0 w-full flex-col justify-center gap-1.5 p-2 text-ink-foreground sm:absolute sm:inset-y-0 sm:right-0 ${single ? "sm:w-3/5 sm:gap-3 sm:p-8 md:p-10" : "sm:w-4/5 sm:gap-2 sm:p-6"}`}
+                  className={`absolute inset-0 flex min-w-0 w-full flex-col justify-end gap-1.5 p-2 text-ink-foreground sm:inset-y-0 sm:right-0 sm:left-auto sm:justify-center ${single ? "sm:w-3/5 sm:gap-3 sm:p-8 md:p-10" : "sm:w-4/5 sm:gap-2 sm:p-6"}`}
                 >
                   {banner.badge_text && (
-                    <span className="w-fit max-w-full break-words rounded-full bg-primary px-2 py-0.5 text-[10px] font-bold text-primary-foreground sm:px-3 sm:py-1 sm:text-xs">
+                    <span className="hidden w-fit max-w-full break-words rounded-full bg-primary sm:block px-2 py-0.5 text-[10px] font-bold text-primary-foreground sm:px-3 sm:py-1 sm:text-xs">
                       {banner.badge_text}
                     </span>
                   )}
                   <h2
-                    className={`break-words font-extrabold leading-snug ${single ? "text-base sm:text-2xl md:text-3xl" : "text-xs sm:text-xl"}`}
+                    className={`line-clamp-2 break-words font-extrabold leading-snug ${single ? "text-base sm:text-2xl md:text-3xl" : "text-xs sm:text-xl"}`}
                   >
                     {banner.title}
                   </h2>
@@ -79,7 +79,7 @@ export function PromoBanner() {
                       {banner.subtitle}
                     </p>
                   )}
-                  <span className="mt-1 inline-flex w-fit max-w-full items-center gap-1 rounded-md bg-ink-foreground px-2 py-1 text-[10px] font-bold text-ink transition-all group-hover:bg-primary group-hover:text-primary-foreground sm:gap-2 sm:px-4 sm:py-2 sm:text-sm">
+                  <span className="mt-1 inline-flex w-fit max-w-full items-center gap-1 rounded-md bg-ink-foreground sm:rounded-xl px-2 py-1 text-[10px] font-bold text-ink transition-all group-hover:bg-primary group-hover:text-primary-foreground sm:gap-2 sm:px-4 sm:py-2 sm:text-sm">
                     {banner.cta_label || "مشاهده"}
                     <ArrowUpLeft className="size-3 shrink-0 transition-transform group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 sm:size-4" />
                   </span>

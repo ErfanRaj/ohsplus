@@ -241,21 +241,30 @@ function HomePage() {
               items={featuredProducts.map((product) => {
                 const cover = resolveImageUrl(product.cover_image_url);
                 return (
-                  <Card className="group relative flex h-full min-w-0 flex-col gap-2 py-2 sm:gap-6 sm:py-6 cursor-pointer overflow-hidden border-border/70 shadow-soft transition-all hover:-translate-y-0.5 hover:border-primary active:scale-[0.99]">
+                  <div className="h-full min-w-0">
+                  <Link to="/products/$slug" params={{ slug: product.slug }} title={product.title} className="group relative flex aspect-square w-full flex-col justify-end overflow-hidden rounded-lg border border-border/70 bg-ink text-ink-foreground shadow-soft sm:hidden">
+                    {cover ? <img src={cover} alt="" loading="lazy" className="absolute inset-0 size-full object-cover transition-transform motion-safe:group-hover:scale-105" /> : <FileSpreadsheet className="absolute start-1/2 top-2 size-6 -translate-x-1/2 text-primary" aria-hidden="true" />}
+                    <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/45 to-transparent" />
+                    <div className="relative min-w-0 p-1.5">
+                      <h3 className="line-clamp-2 text-[10px] leading-4 font-bold">{product.title}</h3>
+                      <p className="mt-0.5 truncate text-[9px] leading-3 font-bold text-primary">{formatToman(product.price_toman, product.is_free)}</p>
+                    </div>
+                  </Link>
+                  <Card className="group relative hidden h-full min-w-0 flex-col gap-6 py-6 cursor-pointer overflow-hidden border-border/70 shadow-soft transition-all hover:-translate-y-0.5 hover:border-primary active:scale-[0.99] sm:flex">
                     <div className="mx-2 flex aspect-[4/3] items-center justify-center overflow-hidden rounded-md bg-ink sm:mx-6 sm:aspect-auto sm:h-32">
                       {cover ? (
                         <img
                           src={cover}
                           alt={product.title}
                           loading="lazy"
-                          className="size-full object-contain"
+                          className="size-full object-cover"
                         />
                       ) : (
                         <FileSpreadsheet className="size-10 text-primary" aria-hidden="true" />
                       )}
                     </div>
                     <CardContent className="flex min-w-0 flex-1 flex-col px-2 sm:px-6">
-                      <div className="hidden items-center justify-between gap-2 lg:flex">
+                      <div className="flex flex-wrap items-center justify-between gap-2 xl:flex-nowrap">
                         <div className="relative z-20 flex items-center gap-2">
                           {product.badge ? (
                             <Badge variant="secondary" className="font-semibold">
@@ -272,7 +281,7 @@ function HomePage() {
                           {toFa(product.rating_avg.toFixed(1).replace(".", "٫"))}
                         </span>
                       </div>
-                      <h3 className="mt-1 min-h-15 line-clamp-3 text-xs leading-5 font-bold sm:mt-3 sm:min-h-21 sm:text-base sm:leading-7">
+                      <h3 className="mt-3 text-base leading-7 font-bold">
                         <Link
                           to="/products/$slug"
                           params={{ slug: product.slug }}
@@ -281,22 +290,23 @@ function HomePage() {
                           {product.title}
                         </Link>
                       </h3>
-                      <p className="mt-2 hidden min-h-10 text-sm text-muted-foreground sm:block">
+                      <p className="mt-2 text-sm text-muted-foreground">
                         {product.file_format ?? product.categories?.name ?? "فایل دیجیتال"}
                       </p>
-                      <div className="mt-auto flex flex-col items-start justify-between gap-1 pt-3 sm:gap-2 xl:flex-row xl:items-center xl:gap-3">
-                        <span className="max-w-full break-words font-display text-[11px] font-extrabold sm:text-sm xl:text-lg">
+                      <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-6 xl:flex-nowrap">
+                        <span className="font-display text-lg font-extrabold">
                           {formatToman(product.price_toman, product.is_free)}
                         </span>
-                        <Button size="sm" className="relative z-20 h-7 max-w-full gap-1 px-1.5 text-[10px] font-bold sm:h-8 sm:gap-1.5 sm:px-3 sm:text-sm" asChild>
+                        <Button size="sm" className="relative z-20 gap-1.5 font-bold" asChild>
                           <Link to="/products/$slug" params={{ slug: product.slug }}>
                             <Download className="size-3 shrink-0 sm:size-4" aria-hidden="true" />
-                            <span className="xl:hidden">دانلود</span><span className="hidden xl:inline">خرید و دانلود</span>
+                            خرید و دانلود
                           </Link>
                         </Button>
                       </div>
                     </CardContent>
                   </Card>
+                  </div>
                 );
               })}
             />
@@ -329,23 +339,24 @@ function HomePage() {
                   params={{ slug: article.slug }}
                   className="group block h-full min-w-0"
                 >
-                  <article className="flex h-full flex-col overflow-hidden rounded-lg border border-border/70 bg-card transition-colors hover:border-primary">
+                  <article className="relative flex aspect-square flex-col justify-end overflow-hidden rounded-lg border border-border/70 bg-ink text-ink-foreground transition-colors hover:border-primary sm:aspect-auto sm:h-full sm:justify-start sm:bg-card sm:text-card-foreground">
                     {cover ? (
                       <img
                         src={cover}
                         alt={article.title}
                         loading="lazy"
-                        className="aspect-[4/3] w-full object-contain sm:aspect-auto sm:h-40"
+                        className="absolute inset-0 size-full object-cover sm:static sm:h-40 sm:w-full"
                       />
                     ) : null}
-                    <div className="flex flex-1 flex-col justify-center p-2 sm:p-6">
+                    <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/45 to-transparent sm:hidden" />
+                    <div className="relative flex min-w-0 flex-col justify-center p-1.5 sm:flex-1 sm:p-6">
                       <span className="hidden text-xs font-bold text-accent sm:block">
                         {article.categories?.name ?? "دانشنامه"}
                       </span>
-                      <h3 className="mt-1 line-clamp-3 text-xs leading-5 font-bold sm:mt-3 sm:text-base sm:leading-7 group-hover:text-accent">
+                      <h3 className="line-clamp-2 text-[10px] leading-4 font-bold sm:mt-3 sm:line-clamp-none sm:text-base sm:leading-7 sm:group-hover:text-accent">
                         {article.title}
                       </h3>
-                      <p className="mt-2 text-[10px] text-muted-foreground sm:mt-4 sm:text-xs">
+                      <p className="mt-0.5 truncate text-[9px] leading-3 text-ink-foreground/80 sm:mt-4 sm:text-xs sm:leading-normal sm:text-muted-foreground">
                         {toFa(article.reading_minutes)} دقیقه مطالعه
                       </p>
                     </div>

@@ -13,3 +13,7 @@
 - [x] Move carousel controls beside rows and compact mobile cards/categories/ads.
 - [x] Fit Hazard+ scenes to phones and verify other public page dimensions.
 - [x] Verify mobile/desktop browsing and relevant calculation/export tests.
+- [ ] Compact mobile search and make homepage product/article/ad cards square.
+- [ ] Restore the previous desktop product/article/ad presentation.
+- [ ] Standardize four Hazard+ introductions without revealing hazards.
+- [ ] Verify responsive layout and scenario introductions.
